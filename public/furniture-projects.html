@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проекты мебели - МастерПлан</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            position: relative;
+            width: 100%;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: none;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Кнопка "На главную" */
+        .home-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .home-button:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        .home-button:active {
+            transform: translateY(-2px);
+        }
+
+        /* Заголовки секций */
+        .section-header {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        .section-description {
+            color: #7f8c8d;
+            font-size: 16px;
+            max-width: 800px;
+        }
+
+        /* Карточки заказчиков */
+        .customers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .customer-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .customer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        /* Заголовок карточки */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .customer-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .payment-status {
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+
+        .toggle-card {
+            background: none;
+            border: 2px solid white;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-card:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Тело карточки */
+        .card-body {
+            padding: 25px;
+            display: none;
+        }
+
+        .customer-info {
+            margin-bottom: 20px;
+        }
+
+        .customer-info p {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .customer-info strong {
+            color: #2c3e50;
+        }
+
+        /* Workflow */
+        .workflow {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .workflow h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .workflow-steps {
+            list-style: none;
+        }
+
+        .workflow-steps li {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .step-completed {
+            background: #e8f5e8;
+            color: #27ae60;
+        }
+
+        .step-in-progress {
+            background: #fff8e1;
+            color: #f39c12;
+        }
+
+        .step-not-started {
+            background: #f8f9fa;
+            color: #95a5a6;
+        }
+
+        .step-icon {
+            font-size: 16px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* Калькулятор */
+        .calculator {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 1px solid #ecf0f1;
+        }
+
+        .calculator h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .calc-field {
+            margin-bottom: 15px;
+        }
+
+        .calc-field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .calc-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .calc-select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .calc-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .calc-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .calc-result {
+            font-weight: 700;
+            color: #27ae60;
+            font-size: 18px;
+        }
+
+        /* Кнопка добавления */
+        .add-customer-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            margin: 20px 0;
+        }
+
+        .add-customer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Калькулятор мебели - отдельный блок */
+        #furniture-calculator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        #furniture-calculator h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .calculator-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .calculator-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calculator-field label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .calculator-input, .calculator-select {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
+
+        .calculator-select {
+            cursor: pointer;
+        }
+
+        .calculator-button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .calculator-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .calculator-result {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            display: none;
+        }
+
+        .calculator-result.show {
+            display: block;
+        }
+
+        .result-amount {
+            font-size: 32px;
+            color: #ffd700;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .customers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .calculator-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .home-button {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .customer-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .customer-card:nth-child(1) { animation-delay: 0.1s; }
+        .customer-card:nth-child(2) { animation-delay: 0.2s; }
+        .customer-card:nth-child(3) { animation-delay: 0.3s; }
+        .customer-card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск по проектам, заказчикам, этапам...">
+            </div>
+        </header>
+
+        <!-- Кнопка "На главную" -->
+        <a href="index.html" class="home-button" title="На главную">
+            <i class="fas fa-home"></i>
+        </a>
+
+        <!-- Блок 1: Проектирование мебели для заказчиков с Авито -->
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-store"></i>
+                Проектирование мебели для заказчиков с Авито
+            </h2>
+            <p class="section-description">
+                Полная воронка работы с клиентами: от получения ТЗ до окончательной оплаты
+            </p>
+        </div>
+
+        <button class="add-customer-btn" id="add-avito-customer">
+            <i class="fas fa-plus"></i>
+            Добавить нового заказчика с Авито
+        </button>
+
+        <div class="customers-grid">
+            <div class="customer-card">
+                <div class="card-header">
+                    <h3 class="customer-name">Иванов Иван Иванович</h3>
+                    <span class="payment-status">50% оплачено</span>
+                    <button class="toggle-card">+</button>
+                </div>
+                <div class="card-body">
+                    <div class="customer-info">
+                        <p>📞 <strong>Телефон:</strong> +7 999 123-45-67</p>
+                        <p>💬 <strong>Связь:</strong> WhatsApp</p>
+                        <p>📝 <strong>ТЗ:</strong> Фото с Avito + размеры</p>
+                        <p>🛋 <strong>Тип мебели:</strong> Кухня-гостиная</p>
+                        <p>⚙️ <strong>Сложность:</strong> Средняя</p>
+                        <p>💰 <strong>Стоимость проекта:</strong> 18 500 ₽</p>
+                    </div>
+                    <div class="workflow">
+                        <h4>Этапы проекта:</h4>
+                        <ul class="workflow-steps">
+                            <li class="step-completed">
+                                <span class="step-icon">✅</span>
+                                Получено ТЗ
+                            </li>
+                            <li class="step-completed">
+                                <span class="step-icon">✅</span>
+                                Определена стоимость
+                            </li>
+                            <li class="step-completed">
+                                <span class="step-icon">✅</span>
+                                Предоплата внесена
+                            </li>
+                            <li class="step-in-progress">
+                                <span class="step-icon">🔄</span>
+                                Черновой вариант отправлен
+                            </li>
+                            <li class="step-in-progress">
+                                <span class="step-icon">🔄</span>
+                                Внесение корректировок
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Согласование 3D проекта
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Подбор и установка фурнитуры
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Отчет с паролем отправлен
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Ожидание окончательной оплаты
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Отчет отправлен без пароля
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="calculator">
+                        <h4>Калькулятор мебели</h4>
+                        <div class="calc-field">
+                            <label>Площадь листовых материалов (м²):</label>
+                            <input type="number" class="calc-input calc-area" placeholder="Введите площадь" value="25">
+                        </div>
+                        <div class="calc-field">
+                            <label>Сложность:</label>
+                            <select class="calc-select calc-difficulty">
+                                <option value="1">Базовая</option>
+                                <option value="1.2" selected>Средняя</option>
+                                <option value="1.5">Высокая</option>
+                            </select>
+                        </div>
+                        <div class="calc-field">
+                            <label>Количество элементов:</label>
+                            <input type="number" class="calc-input calc-elements" placeholder="Введите количество" value="3">
+                        </div>
+                        <button class="calc-button">Рассчитать стоимость</button>
+                        <p style="margin-top: 15px; text-align: center;">
+                            💰 <strong>Стоимость:</strong> <span class="calc-result">18 000</span> ₽
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customer-card">
+                <div class="card-header">
+                    <h3 class="customer-name">Петрова Мария Сергеевна</h3>
+                    <span class="payment-status">100% оплачено</span>
+                    <button class="toggle-card">+</button>
+                </div>
+                <div class="card-body">
+                    <div class="customer-info">
+                        <p>📞 <strong>Телефон:</strong> +7 987 654-32-10</p>
+                        <p>💬 <strong>Связь:</strong> Telegram</p>
+                        <p>📝 <strong>ТЗ:</strong> PDF с эскизом и размерами</p>
+                        <p>🛋 <strong>Тип мебели:</strong> Шкаф-купе</p>
+                        <p>⚙️ <strong>Сложность:</strong> Низкая</p>
+                        <p>💰 <strong>Стоимость проекта:</strong> 12 800 ₽</p>
+                    </div>
+                    <div class="workflow">
+                        <h4>Этапы проекта:</h4>
+                        <ul class="workflow-steps">
+                            <li class="step-completed">
+                                <span class="step-icon">✅</span>
+                                Получено ТЗ
+                            </li>
+                            <li class="step-completed">
+                                <span class="step-icon">✅</span>
+                                Определена стоимость
+                            </li>
+                            <li class="step-completed">
+                                <span class="step-icon">✅</span>
+                                Предоплата внесена
+                            </li>
+                            <li class="step-completed">
+                                <span class="step-icon">✅</span>
+                                Черновой вариант отправлен
+                            </li>
+                            <li class="step-completed">
+                                <span class="step-icon">✅</span>
+                                Согласование 3D проекта
+                            </li>
+                            <li class="step-in-progress">
+                                <span class="step-icon">🔄</span>
+                                Подбор и установка фурнитуры
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Отчет с паролем отправлен
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Ожидание окончательной оплаты
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Отчет отправлен без пароля
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="calculator">
+                        <h4>Калькулятор мебели</h4>
+                        <div class="calc-field">
+                            <label>Площадь листовых материалов (м²):</label>
+                            <input type="number" class="calc-input calc-area" placeholder="Введите площадь" value="18">
+                        </div>
+                        <div class="calc-field">
+                            <label>Сложность:</label>
+                            <select class="calc-select calc-difficulty">
+                                <option value="1" selected>Базовая</option>
+                                <option value="1.2">Средняя</option>
+                                <option value="1.5">Высокая</option>
+                            </select>
+                        </div>
+                        <div class="calc-field">
+                            <label>Количество элементов:</label>
+                            <input type="number" class="calc-input calc-elements" placeholder="Введите количество" value="2">
+                        </div>
+                        <button class="calc-button">Рассчитать стоимость</button>
+                        <p style="margin-top: 15px; text-align: center;">
+                            💰 <strong>Стоимость:</strong> <span class="calc-result">12 000</span> ₽
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customer-card">
+                <div class="card-header">
+                    <h3 class="customer-name">Сидоров Алексей Владимирович</h3>
+                    <span class="payment-status">0% оплачено</span>
+                    <button class="toggle-card">+</button>
+                </div>
+                <div class="card-body">
+                    <div class="customer-info">
+                        <p>📞 <strong>Телефон:</strong> +7 912 345-67-89</p>
+                        <p>💬 <strong>Связь:</strong> Звонок</p>
+                        <p>📝 <strong>ТЗ:</strong> Фото с размерами и описанием</p>
+                        <p>🛋 <strong>Тип мебели:</strong> Гардеробная</p>
+                        <p>⚙️ <strong>Сложность:</strong> Высокая</p>
+                        <p>💰 <strong>Стоимость проекта:</strong> 25 000 ₽</p>
+                    </div>
+                    <div class="workflow">
+                        <h4>Этапы проекта:</h4>
+                        <ul class="workflow-steps">
+                            <li class="step-completed">
+                                <span class="step-icon">✅</span>
+                                Получено ТЗ
+                            </li>
+                            <li class="step-completed">
+                                <span class="step-icon">✅</span>
+                                Определена стоимость
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Предоплата внесена
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Черновой вариант отправлен
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Внесение корректировок
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Согласование 3D проекта
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Подбор и установка фурнитуры
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Отчет с паролем отправлен
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Ожидание окончательной оплаты
+                            </li>
+                            <li class="step-not-started">
+                                <span class="step-icon">❌</span>
+                                Отчет отправлен без пароля
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="calculator">
+                        <h4>Калькулятор мебели</h4>
+                        <div class="calc-field">
+                            <label>Площадь листовых материалов (м²):</label>
+                            <input type="number" class="calc-input calc-area" placeholder="Введите площадь" value="32">
+                        </div>
+                        <div class="calc-field">
+                            <label>Сложность:</label>
+                            <select class="calc-select calc-difficulty">
+                                <option value="1">Базовая</option>
+                                <option value="1.2">Средняя</option>
+                                <option value="1.5" selected>Высокая</option>
+                            </select>
+                        </div>
+                        <div class="calc-field">
+                            <label>Количество элементов:</label>
+                            <input type="number" class="calc-input calc-elements" placeholder="Введите количество" value="4">
+                        </div>
+                        <button class="calc-button">Рассчитать стоимость</button>
+                        <p style="margin-top: 15px; text-align: center;">
+                            💰 <strong>Стоимость:</strong> <span class="calc-result">24 000</span> ₽
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Калькулятор мебели - отдельный блок -->
+        <div id="furniture-calculator">
+            <h3><i class="fas fa-calculator"></i> Калькулятор мебели</h3>
+            <div class="calculator-form">
+                <div class="calculator-field">
+                    <label for="calc-area">Площадь материалов (м²):</label>
+                    <input type="number" id="calc-area" class="calculator-input" placeholder="Введите площадь" min="0" step="0.1">
+                </div>
+                <div class="calculator-field">
+                    <label for="calc-items">Количество элементов мебели:</label>
+                    <input type="number" id="calc-items" class="calculator-input" placeholder="Введите количество" min="1" value="1">
+                </div>
+                <div class="calculator-field">
+                    <label for="calc-difficulty-main">Уровень сложности:</label>
+                    <select id="calc-difficulty-main" class="calculator-select">
+                        <option value="1">Базовая</option>
+                        <option value="1.2" selected>Средняя</option>
+                        <option value="1.5">Высокая</option>
+                    </select>
+                </div>
+            </div>
+            <button id="calc-button" class="calculator-button">Рассчитать стоимость</button>
+            <div id="calc-result" class="calculator-result">
+                💰 <strong>Стоимость проекта:</strong>
+                <span class="result-amount">0 ₽</span>
+                <small>Базовая ставка: 150 ₽/м²</small>
+            </div>
+        </div>
+
+        <!-- Блок 2: Проектирование мебели совместно с Архитектором Григорием -->
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-drafting-compass"></i>
+                Проектирование мебели совместно с Архитектором Григорием
+            </h2>
+            <p class="section-description">
+                Тестовые карточки с базовой информацией о совместных проектах
+            </p>
+        </div>
+
+        <button class="add-customer-btn">
+            <i class="fas fa-plus"></i>
+            Добавить новый проект
+        </button>
+
+        <div class="customers-grid">
+            <div class="customer-card">
+                <div class="card-header">
+                    <h3 class="customer-name">Проект: Дизайн-студия Loft</h3>
+                    <span class="payment-status">В работе</span>
+                    <button class="toggle-card">+</button>
+                </div>
+                <div class="card-body">
+                    <div class="customer-info">
+                        <p>📝 <strong>ТЗ от Григория:</strong> Комплексный проект интерьера с мебелью</p>
+                        <p>📊 <strong>Статус:</strong> В работе</p>
+                        <p>📅 <strong>Сроки:</strong> До 15 ноября</p>
+                        <p>👥 <strong>Участники:</strong> Григорий, дизайнер, производство</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customer-card">
+                <div class="card-header">
+                    <h3 class="customer-name">Проект: Квартира 85 м²</h3>
+                    <span class="payment-status">На обсуждении</span>
+                    <button class="toggle-card">+</button>
+                </div>
+                <div class="card-body">
+                    <div class="customer-info">
+                        <p>📝 <strong>ТЗ от Григория:</strong> Встроенная мебель в гостиную и спальню</p>
+                        <p>📊 <strong>Статус:</strong> На обсуждении</p>
+                        <p>📅 <strong>Сроки:</strong> Не определены</p>
+                        <p>👥 <strong>Участники:</strong> Григорий, заказчик</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customer-card">
+                <div class="card-header">
+                    <h3 class="customer-name">Проект: Офисное пространство</h3>
+                    <span class="payment-status">В работе</span>
+                    <button class="toggle-card">+</button>
+                </div>
+                <div class="card-body">
+                    <div class="customer-info">
+                        <p>📝 <strong>ТЗ от Григория:</strong> Рабочие зоны и хранение</p>
+                        <p>📊 <strong>Статус:</strong> В работе</p>
+                        <p>📅 <strong>Сроки:</strong> До 30 декабря</p>
+                        <p>👥 <strong>Участники:</strong> Григорий, менеджер, производство</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 3: Проектирование мебели совместно с Директором Николаем -->
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-building"></i>
+                Проектирование мебели совместно с Директором Николаем
+            </h2>
+            <p class="section-description">
+                Корпоративные проекты с фиксированной схемой расчёта стоимости
+            </p>
+        </div>
+
+        <button class="add-customer-btn">
+            <i class="fas fa-plus"></i>
+            Добавить корпоративный проект
+        </button>
+
+        <div class="customers-grid">
+            <div class="customer-card">
+                <div class="card-header">
+                    <h3 class="customer-name">Проект: Гардеробная в офисе</h3>
+                    <span class="payment-status">Ожидается</span>
+                    <button class="toggle-card">+</button>
+                </div>
+                <div class="card-body">
+                    <div class="customer-info">
+                        <p>📝 <strong>ТЗ:</strong> Встроенный шкаф, 3 секции, под потолок</p>
+                        <p>📐 <strong>Площадь материалов:</strong> 24 м²</p>
+                        <p>💰 <strong>Стоимость проекта:</strong> 3 600 ₽</p>
+                        <p>🔄 <strong>Статус согласования:</strong> На согласовании</p>
+                        <p>📦 <strong>Отчёт:</strong> архив отправлен</p>
+                        <p>💳 <strong>Оплата:</strong> Ожидается</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customer-card">
+                <div class="card-header">
+                    <h3 class="customer-name">Проект: Ресепшн-зона</h3>
+                    <span class="payment-status">Оплачено</span>
+                    <button class="toggle-card">+</button>
+                </div>
+                <div class="card-body">
+                    <div class="customer-info">
+                        <p>📝 <strong>ТЗ:</strong> Стол и тумбы для ресепшн</p>
+                        <p>📐 <strong>Площадь материалов:</strong> 18 м²</p>
+                        <p>💰 <strong>Стоимость проекта:</strong> 2 700 ₽</p>
+                        <p>🔄 <strong>Статус согласования:</strong> Согласован</p>
+                        <p>📦 <strong>Отчёт:</strong> готов к отправке</p>
+                        <p>💳 <strong>Оплата:</strong> Оплачено</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customer-card">
+                <div class="card-header">
+                    <h3 class="customer-name">Проект: Конференц-зал</h3>
+                    <span class="payment-status">Частично</span>
+                    <button class="toggle-card">+</button>
+                </div>
+                <div class="card-body">
+                    <div class="customer-info">
+                        <p>📝 <strong>ТЗ:</strong> Стол и стулья для переговоров</p>
+                        <p>📐 <strong>Площадь материалов:</strong> 32 м²</p>
+                        <p>💰 <strong>Стоимость проекта:</strong> 4 800 ₽</p>
+                        <p>🔄 <strong>Статус согласования:</strong> В работе</p>
+                        <p>📦 <strong>Отчёт:</strong> в разработке</p>
+                        <p>💳 <strong>Оплата:</strong> Частично оплачено</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Поиск
+        document.querySelector('.search-bar input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value;
+                alert(`Поиск по запросу: ${query}`);
+            }
+        });
+
+        // Добавление новых заказчиков с Авито
+        document.getElementById('add-avito-customer').addEventListener('click', function() {
+            alert('Открытие формы добавления нового заказчика с Авито');
+        });
+
+        // Добавление новых карточек в другие разделы
+        document.querySelectorAll('.add-customer-btn:not(#add-avito-customer)').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const sectionTitle = this.closest('.section-header').querySelector('.section-title').textContent;
+                alert(`Добавление новой карточки в раздел: ${sectionTitle}`);
+            });
+        });
+
+        // Функционал сворачивания/разворачивания карточек
+        document.querySelectorAll('.toggle-card').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const card = this.closest('.customer-card');
+                const body = card.querySelector('.card-body');
+                
+                if (body.style.display === 'block') {
+                    body.style.display = 'none';
+                    this.textContent = '+';
+                } else {
+                    body.style.display = 'block';
+                    this.textContent = '−';
+                }
+            });
+        });
+
+        // Калькулятор стоимости в карточках
+        document.querySelectorAll('.calc-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.customer-card');
+                const area = parseFloat(card.querySelector('.calc-area').value) || 0;
+                const difficulty = parseFloat(card.querySelector('.calc-difficulty').value) || 1;
+                const elements = parseFloat(card.querySelector('.calc-elements').value) || 1;
+                
+                // Базовая ставка: 600 руб/м²
+                const baseRate = 600;
+                const cost = area * baseRate * difficulty;
+                
+                card.querySelector('.calc-result').textContent = Math.round(cost).toLocaleString('ru-RU');
+            });
+        });
+
+        // Инициализация калькуляторов при загрузке страницы
+        document.querySelectorAll('.customer-card').forEach(card => {
+            const calcButton = card.querySelector('.calc-button');
+            if (calcButton) {
+                calcButton.click();
+            }
+        });
+
+        // Калькулятор мебели - отдельный блок
+        document.getElementById('calc-button').addEventListener('click', function() {
+            const area = parseFloat(document.getElementById('calc-area').value) || 0;
+            const items = parseFloat(document.getElementById('calc-items').value) || 1;
+            const difficulty = parseFloat(document.getElementById('calc-difficulty-main').value) || 1;
+            
+            // Базовая ставка: 150 руб/м²
+            const baseRate = 150;
+            const cost = area * baseRate * difficulty;
+            
+            const resultElement = document.getElementById('calc-result');
+            const resultAmount = resultElement.querySelector('.result-amount');
+            
+            resultAmount.textContent = `${Math.round(cost).toLocaleString('ru-RU')} ₽`;
+            resultElement.classList.add('show');
+        });
+
+        // Автоматический расчет при изменении значений
+        const calcInputs = document.querySelectorAll('#calc-area, #calc-items, #calc-difficulty-main');
+        calcInputs.forEach(input => {
+            input.addEventListener('input', function() {
+                const resultElement = document.getElementById('calc-result');
+                resultElement.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>

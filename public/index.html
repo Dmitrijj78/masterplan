@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MasterPlan - Главная</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <header class="app-header">
+            <div class="app-title">
+                <i class="fas fa-home"></i>
+                <span>MasterPlan</span>
+            </div>
+            <div class="app-actions">
+                <button class="action-btn" id="settings-btn" title="Настройки">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-container">
+            <aside class="sidebar">
+                <h2 class="sidebar-title">
+                    <i class="fas fa-folder"></i>
+                    Разделы
+                </h2>
+                <div class="sections-list">
+                    <button class="section-btn active" data-section="design">
+                        <i class="fas fa-drafting-compass"></i>
+                        Проектирование
+                    </button>
+                    <button class="section-btn" data-section="marketing">
+                        <i class="fas fa-bullhorn"></i>
+                        Маркетинг
+                    </button>
+                    <button class="section-btn" data-section="learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        Обучение
+                    </button>
+                    <button class="section-btn" data-section="development">
+                        <i class="fas fa-code"></i>
+                        Разработка
+                    </button>
+                    <button class="section-btn" data-section="family">
+                        <i class="fas fa-home"></i>
+                        Для семьи
+                    </button>
+                    <button class="section-btn" data-section="personal">
+                        <i class="fas fa-user"></i>
+                        Личное
+                    </button>
+                </div>
+
+                <h2 class="sidebar-title">
+                    <i class="fas fa-filter"></i>
+                    Фильтры
+                </h2>
+                <div class="filters-list">
+                    <button class="filter-btn active" data-filter="active">
+                        <i class="fas fa-list"></i>
+                        Активные
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        <i class="fas fa-check-circle"></i>
+                        Завершённые
+                    </button>
+                    <button class="filter-btn" data-filter="archived">
+                        <i class="fas fa-archive"></i>
+                        Архив
+                    </button>
+                    <button class="filter-btn" data-filter="inProgress">
+                        <i class="fas fa-hammer"></i>
+                        В Работе
+                    </button>
+                </div>
+            </aside>
+
+            <section class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Главная
+                    </h1>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-action-btn" id="planning-btn">
+                        <i class="fas fa-plus"></i>
+                        Новая задача
+                    </button>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-chart-line"></i>
+                        Аналитика
+                    </button>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-file-export"></i>
+                        Экспорт
+                    </button>
+                    <button class="quick-action-btn">
+                        <i class="fas fa-sync-alt"></i>
+                        Синхронизация
+                    </button>
+                </div>
+
+                <div class="project-info-section">
+                    <h2>Ключевые метрики</h2>
+                    <div class="project-info-grid">
+                        <div class="project-info-item">
+                            <div class="project-info-label">Общее время</div>
+                            <div class="project-info-value"><strong>4567</strong> мин</div>
+                        </div>
+                        <div class="project-info-item">
+                            <div class="project-info-label">Активных задач</div>
+                            <div class="project-info-value"><strong>12</strong></div>
+                        </div>
+                        <div class="project-info-item">
+                            <div class="project-info-label">Завершено</div>
+                            <div class="project-info-value"><strong>8</strong></div>
+                        </div>
+                        <div class="project-info-item">
+                            <div class="project-info-label">Проекты</div>
+                            <div class="project-info-value"><strong>5</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-notes">
+                    <h3>Последние заметки</h3>
+                    <p>Сегодня начал работу над новым дизайном сайта. План: создать прототип к концу недели.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
